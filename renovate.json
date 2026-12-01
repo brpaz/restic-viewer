@@ -1,14 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>brpaz/renovate-config"
-  ],
+  "extends": ["github>brpaz/renovate-config"],
   "packageRules": [
     {
       "description": "The action downloads its binary from the release named by its own ref, so it must be referenced by tag",
-      "matchPackageNames": [
-        "brpaz/draftsman"
-      ],
+      "matchPackageNames": ["brpaz/draftsman"],
       "pinDigests": false
     }
   ]
