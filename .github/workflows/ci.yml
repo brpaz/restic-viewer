@@ -42,7 +42,7 @@ jobs:
       - name: cargo fmt --check
         run: cargo fmt --check
 
-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
         with:
           tool: cargo-deny
 
@@ -85,7 +85,7 @@ jobs:
       id-token: write
       attestations: write
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51@sha256:c9ef2bd7f2458a5c9066ad991017f3b7545f8ba6cffdac262f0785f952ff682f
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51@sha256:8c678fb0cb0ac114e1101874010cb44e1f4f137389dd1bd1956104b38c065100
       # The host paths are mounted so the first step can delete them: the SDK
       # runtime, extensions and cargo target do not fit in the runner's free disk.
       options: >-
@@ -143,7 +143,7 @@ jobs:
 
       - name: Upload bundle to the release
         if: github.event_name == 'release'
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: |
             ${{ steps.version.outputs.bundle }}
@@ -162,7 +162,7 @@ jobs:
     # Needs libadwaita >= 1.6 (see the "test" job above) — trixie is the only current
     # Debian release that ships it, and building there keeps the package's glibc/lib
     # requirements aligned with what current Debian/Ubuntu already provide.
-    container: debian:trixie@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+    container: debian:trixie@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -199,7 +199,7 @@ jobs:
           subject-path: "*.deb"
 
       - name: Upload package to the release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: |
             *.deb
@@ -251,7 +251,7 @@ jobs:
           subject-path: "*.rpm"
 
       - name: Upload package to the release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: |
             *.rpm
