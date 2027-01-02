@@ -85,7 +85,7 @@ jobs:
       id-token: write
       attestations: write
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51@sha256:c9ef2bd7f2458a5c9066ad991017f3b7545f8ba6cffdac262f0785f952ff682f
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51@sha256:c331a69a6e446b203036f4e160137d39fbfb56a22434ade86b8b2e795e1330b7
       # The host paths are mounted so the first step can delete them: the SDK
       # runtime, extensions and cargo target do not fit in the runner's free disk.
       options: >-
@@ -162,7 +162,7 @@ jobs:
     # Needs libadwaita >= 1.6 (see the "test" job above) — trixie is the only current
     # Debian release that ships it, and building there keeps the package's glibc/lib
     # requirements aligned with what current Debian/Ubuntu already provide.
-    container: debian:trixie@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+    container: debian:trixie@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
